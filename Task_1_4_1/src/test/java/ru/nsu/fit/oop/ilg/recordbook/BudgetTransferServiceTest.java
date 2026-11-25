@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.nsu.fit.oop.ilg.recordbook.core.Grade;
+import ru.nsu.fit.oop.ilg.recordbook.core.PassFail;
 import ru.nsu.fit.oop.ilg.recordbook.core.RecordBook;
 import ru.nsu.fit.oop.ilg.recordbook.core.Semester;
 import ru.nsu.fit.oop.ilg.recordbook.core.Subject;
@@ -79,7 +80,7 @@ class BudgetTransferServiceTest {
         s1.addGrade(math, Grade.EXCELLENT);
 
         Semester s2 = new Semester(2);
-        s2.addPass(new Subject("Физкультура", false), PassFail.FAIL); // Незачет
+        s2.addPass(new Subject("Физкультура", false), PassFail.FAIL);
 
         paidBook.addSemester(s1);
         paidBook.addSemester(s2);
