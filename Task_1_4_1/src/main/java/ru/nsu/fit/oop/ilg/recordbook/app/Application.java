@@ -1,11 +1,16 @@
 package ru.nsu.fit.oop.ilg.recordbook.app;
 
 import java.util.Scanner;
+
 import ru.nsu.fit.oop.ilg.recordbook.core.Grade;
 import ru.nsu.fit.oop.ilg.recordbook.core.PassFail;
 import ru.nsu.fit.oop.ilg.recordbook.core.RecordBook;
 import ru.nsu.fit.oop.ilg.recordbook.core.Semester;
 import ru.nsu.fit.oop.ilg.recordbook.core.Subject;
+import ru.nsu.fit.oop.ilg.recordbook.service.AverageGradeCalculator;
+import ru.nsu.fit.oop.ilg.recordbook.service.BudgetTransferService;
+import ru.nsu.fit.oop.ilg.recordbook.service.DiplomaService;
+import ru.nsu.fit.oop.ilg.recordbook.service.ScholarshipService;
 
 /**
  * Приложение для работы с зачетной книжкой.
@@ -13,6 +18,11 @@ import ru.nsu.fit.oop.ilg.recordbook.core.Subject;
 public class Application {
     private final Scanner scanner;
     private RecordBook recordBook;
+
+    private final AverageGradeCalculator averageCalculator = new AverageGradeCalculator();
+    private final BudgetTransferService budgetService = new BudgetTransferService();
+    private final DiplomaService diplomaService = new DiplomaService();
+    private final ScholarshipService scholarshipService = new ScholarshipService();
 
     /**
      * Создает приложение.
@@ -49,10 +59,10 @@ public class Application {
                 case "2" -> addGrade();
                 case "3" -> addPass();
                 case "4" -> setDiplomaWork();
-                case "5" -> System.out.printf("Средний балл: %.2f%n", recordBook.getAverageGrade());
-                case "6" -> System.out.println("Можно перевестись: " + (recordBook.canTransferToBudget() ? "Да" : "Нет"));
-                case "7" -> System.out.println("Светит красный диплом: " + (recordBook.canGetRedDiploma() ? "Да" : "Нет"));
-                case "8" -> System.out.println("Можно получить повышенную стипендию: " + (recordBook.canGetIncreasedScholarship() ? "Да" : "Нет"));
+                case "5" -> System.out.printf("Средний балл: %.2f%n", averageCalculator.calculate(recordBook));
+                case "6" -> System.out.println("Можно перевестись: " + (budgetService.canTransfer(recordBook) ? "Да" : "Нет"));
+                case "7" -> System.out.println("Светит красный диплом: " + (diplomaService.canGetRedDiploma(recordBook) ? "Да" : "Нет"));
+                case "8" -> System.out.println("Можно получить повышенную стипендию: " + (scholarshipService.canGetIncreasedScholarship(recordBook) ? "Да" : "Нет"));
                 case "0" -> running = false;
                 default -> System.out.println("Неверный ввод.");
             }

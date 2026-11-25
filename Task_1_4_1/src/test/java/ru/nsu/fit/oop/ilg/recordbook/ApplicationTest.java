@@ -14,73 +14,23 @@ import ru.nsu.fit.oop.ilg.recordbook.app.Application;
  * Тесты для консольного приложения.
  */
 class ApplicationTest {
-
-    /**
-     * Проверяет покрытие всех веток приложения.
-     */
     @Test
     void shouldCoverAllApplicationBranches() {
         StringBuilder input = new StringBuilder();
         input.append("1\n");
-
-        input.append("5\n");
-        input.append("6\n");
-        input.append("7\n");
-        input.append("8\n");
-
-        input.append("1\n");
-        input.append("1\n");
-
-        input.append("2\n");
-        input.append("1\n");
-        input.append("Математика\n");
-        input.append("1\n");
-        input.append("EXCELLENT\n");
-
-        input.append("2\n");
-        input.append("1\n");
-        input.append("История\n");
-        input.append("0\n");
-        input.append("ENOUGH\n");
-
-        input.append("3\n");
-        input.append("1\n");
-        input.append("Физкультура\n");
-        input.append("PASS\n");
-
-        input.append("3\n");
-        input.append("1\n");
-        input.append("ОБЖ\n");
-        input.append("FAIL\n");
-
-        input.append("3\n");
-        input.append("1\n");
-        input.append("ОБЖ\n");
-        input.append("UNKNOWN\n"); // Ошибка
-
-        input.append("2\n");
-        input.append("99\n");
-
-        input.append("2\n");
-        input.append("1\n");
-        input.append("Физика\n");
-        input.append("1\n");
-        input.append("SUPER_GRADE\n");
-
-        input.append("3\n");
-        input.append("99\n");
-
-        input.append("4\n");
-        input.append("EXCELLENT\n");
-
-        input.append("4\n");
-        input.append("UNKNOWN\n");
-
-        input.append("5\n");
-        input.append("6\n");
-        input.append("7\n");
-        input.append("8\n");
-
+        input.append("5\n6\n7\n8\n");
+        input.append("1\n1\n");
+        input.append("2\n1\nМатематика\n1\nEXCELLENT\n");
+        input.append("2\n1\nИстория\n0\nENOUGH\n");
+        input.append("3\n1\nФизкультура\nPASS\n");
+        input.append("3\n1\nОБЖ\nFAIL\n");
+        input.append("3\n1\nОБЖ\nUNKNOWN\n");
+        input.append("2\n99\n");
+        input.append("2\n1\nФизика\n1\nSUPER_GRADE\n");
+        input.append("3\n99\n");
+        input.append("4\nEXCELLENT\n");
+        input.append("4\nUNKNOWN\n");
+        input.append("5\n6\n7\n8\n");
         input.append("999\n");
         input.append("0\n");
 
@@ -105,7 +55,6 @@ class ApplicationTest {
         InputStream originalIn = System.in;
         PrintStream originalOut = System.out;
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
         try {
             System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
             System.setOut(new PrintStream(outputStream, true, StandardCharsets.UTF_8));
@@ -114,7 +63,6 @@ class ApplicationTest {
             System.setIn(originalIn);
             System.setOut(originalOut);
         }
-
         return outputStream.toString(StandardCharsets.UTF_8);
     }
 }
