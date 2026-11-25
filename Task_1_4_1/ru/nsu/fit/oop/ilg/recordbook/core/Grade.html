@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public enum </span><span class="element-name type-name-label">Grade</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a>&gt;</span></div>
-<div class="block">Оценка в зачетной книжке.</div>
+<div class="block">Оценка в зачетной книжке (экзамены и диф. зачеты).</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -105,10 +105,6 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#BAD" class="member-name-link">BAD</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#DIFF_FAIL" class="member-name-link">DIFF_FAIL</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#DIFF_PASS" class="member-name-link">DIFF_PASS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#ENOUGH" class="member-name-link">ENOUGH</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -135,19 +131,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Возвращает числовое значение.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCountsOnAverage()" class="member-name-link">isCountsOnAverage</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Влияет ли оценка на средний балл.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a>[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -193,18 +184,6 @@ the order they are declared.</div>
 <section class="detail" id="BAD">
 <h3>BAD</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a></span>&nbsp;<span class="element-name">BAD</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="DIFF_FAIL">
-<h3>DIFF_FAIL</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a></span>&nbsp;<span class="element-name">DIFF_FAIL</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="DIFF_PASS">
-<h3>DIFF_PASS</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Grade.html" title="enum class in ru.nsu.fit.oop.ilg.recordbook.core">Grade</a></span>&nbsp;<span class="element-name">DIFF_PASS</span></div>
 </section>
 </li>
 </ul>
@@ -254,17 +233,6 @@ not permitted.)</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>значение</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="isCountsOnAverage()">
-<h3>isCountsOnAverage</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isCountsOnAverage</span>()</div>
-<div class="block">Влияет ли оценка на средний балл.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true, если влияет</dd>
 </dl>
 </section>
 </li>
