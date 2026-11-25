@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ru.nsu.fit.oop.ilg.recordbook"},{"l":"ru.nsu.fit.oop.ilg.recordbook.app"},{"l":"ru.nsu.fit.oop.ilg.recordbook.core"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ru.nsu.fit.oop.ilg.recordbook"},{"l":"ru.nsu.fit.oop.ilg.recordbook.app"},{"l":"ru.nsu.fit.oop.ilg.recordbook.core"},{"l":"ru.nsu.fit.oop.ilg.recordbook.service"}];updateSearchResults();
