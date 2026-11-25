@@ -2,6 +2,7 @@ package ru.nsu.fit.oop.ilg.recordbook.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Электронная зачетная книжка.
@@ -74,10 +75,8 @@ public class RecordBook {
         int count = 0;
         for (Semester s : semesters) {
             for (Grade g : s.getGrades().values()) {
-                if (g.isCountsOnAverage()) {
-                    sum += g.getValue();
-                    count++;
-                }
+                sum += g.getValue();
+                count++;
             }
         }
         return count == 0 ? 0.0 : sum / count;
@@ -99,7 +98,7 @@ public class RecordBook {
 
         List<Semester> lastTwo = semesters.subList(Math.max(0, size - 2), size);
         for (Semester s : lastTwo) {
-            for (var entry : s.getGrades().entrySet()) {
+            for (Map.Entry<Subject, Grade> entry : s.getGrades().entrySet()) {
                 if (entry.getKey().isExam() && entry.getValue() == Grade.ENOUGH) {
                     return false;
                 }
@@ -118,16 +117,18 @@ public class RecordBook {
         int excellentCount = 0;
 
         for (Semester s : semesters) {
-            for (var entry : s.getGrades().entrySet()) {
-                Grade g = entry.getValue();
-                if (g != Grade.DIFF_PASS && g != Grade.DIFF_FAIL) {
-                    totalGrades++;
-                    if (g == Grade.EXCELLENT) {
-                        excellentCount++;
-                    }
-                    if (g == Grade.ENOUGH) {
-                        return false;
-                    }
+            for (Grade g : s.getGrades().values()) {
+                totalGrades++;
+                if (g == Grade.EXCELLENT) {
+                    excellentCount++;
+                }
+                if (g == Grade.ENOUGH) {
+                    return false;
+                }
+            }
+            for (PassFail p : s.getPasses().values()) {
+                if (p == PassFail.FAIL) {
+                    return false;
                 }
             }
         }
@@ -159,7 +160,12 @@ public class RecordBook {
 
         Semester currentSemester = semesters.get(semesters.size() - 1);
         for (Grade g : currentSemester.getGrades().values()) {
-            if (g == Grade.ENOUGH || g == Grade.BAD || g == Grade.DIFF_FAIL) {
+            if (g == Grade.ENOUGH || g == Grade.BAD) {
+                return false;
+            }
+        }
+        for (PassFail p : currentSemester.getPasses().values()) {
+            if (p == PassFail.FAIL) {
                 return false;
             }
         }

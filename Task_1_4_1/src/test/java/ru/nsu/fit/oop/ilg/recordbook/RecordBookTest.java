@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.nsu.fit.oop.ilg.recordbook.core.Grade;
+import ru.nsu.fit.oop.ilg.recordbook.core.PassFail;
 import ru.nsu.fit.oop.ilg.recordbook.core.RecordBook;
 import ru.nsu.fit.oop.ilg.recordbook.core.Semester;
 import ru.nsu.fit.oop.ilg.recordbook.core.Subject;
@@ -45,7 +46,6 @@ class RecordBookTest {
         Semester s1 = new Semester(1);
         s1.addGrade(mathExam, Grade.EXCELLENT);
         s1.addGrade(physicsExam, Grade.GOOD);
-        s1.addGrade(historyDiff, Grade.DIFF_PASS);
 
         Semester s2 = new Semester(2);
         s2.addGrade(historyDiff, Grade.GOOD);
@@ -226,7 +226,7 @@ class RecordBookTest {
     @Test
     void shouldNotGetScholarshipIfHasDiffFailInCurrentSemester() {
         Semester s1 = new Semester(1);
-        s1.addGrade(historyDiff, Grade.DIFF_FAIL);
+        s1.addPass(historyDiff, PassFail.FAIL);
         recordBook.addSemester(s1);
 
         assertFalse(recordBook.canGetIncreasedScholarship());

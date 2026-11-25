@@ -23,10 +23,10 @@ class ApplicationTest {
         StringBuilder input = new StringBuilder();
         input.append("1\n");
 
-        input.append("4\n");
         input.append("5\n");
         input.append("6\n");
         input.append("7\n");
+        input.append("8\n");
 
         input.append("1\n");
         input.append("1\n");
@@ -43,6 +43,21 @@ class ApplicationTest {
         input.append("0\n");
         input.append("ENOUGH\n");
 
+        input.append("3\n");
+        input.append("1\n");
+        input.append("Физкультура\n");
+        input.append("PASS\n");
+
+        input.append("3\n");
+        input.append("1\n");
+        input.append("ОБЖ\n");
+        input.append("FAIL\n");
+
+        input.append("3\n");
+        input.append("1\n");
+        input.append("ОБЖ\n");
+        input.append("UNKNOWN\n"); // Ошибка
+
         input.append("2\n");
         input.append("99\n");
 
@@ -53,15 +68,18 @@ class ApplicationTest {
         input.append("SUPER_GRADE\n");
 
         input.append("3\n");
-        input.append("EXCELLENT\n");
-
-        input.append("3\n");
-        input.append("UNKNOWN\n");
+        input.append("99\n");
 
         input.append("4\n");
+        input.append("EXCELLENT\n");
+
+        input.append("4\n");
+        input.append("UNKNOWN\n");
+
         input.append("5\n");
         input.append("6\n");
         input.append("7\n");
+        input.append("8\n");
 
         input.append("999\n");
         input.append("0\n");
@@ -71,8 +89,10 @@ class ApplicationTest {
         assertTrue(output.contains("Электронная зачетная книжка ФИТ"));
         assertTrue(output.contains("Семестр добавлен."));
         assertTrue(output.contains("Оценка добавлена."));
+        assertTrue(output.contains("Зачет добавлен."));
         assertTrue(output.contains("Семестр с таким номером не найден!"));
         assertTrue(output.contains("Неверная оценка."));
+        assertTrue(output.contains("Неверный результат."));
         assertTrue(output.contains("Оценка за ВКР установлена."));
         assertTrue(output.contains("Средний балл:"));
         assertTrue(output.contains("Можно перевестись:"));
