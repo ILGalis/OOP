@@ -19,7 +19,7 @@ import ru.nsu.fit.oop.ilg.markdown.list.MarkdownList;
 import ru.nsu.fit.oop.ilg.markdown.table.Table;
 import ru.nsu.fit.oop.ilg.markdown.text.Text;
 
-/** Проверки разметки, сравнения элементов и демонстрационного вывода. */
+/** Проверки разметки, сравнения элементов и демонстрационного вывода */
 class MarkdownTest {
     private final Text label = new Text("A");
 
