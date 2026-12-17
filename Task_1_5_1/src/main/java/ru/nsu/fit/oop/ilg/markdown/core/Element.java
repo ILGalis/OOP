@@ -1,13 +1,18 @@
 package ru.nsu.fit.oop.ilg.markdown.core;
 
-public abstract class Element{
+/** Базовый элемент разметки Markdown. */
+public abstract class Element {
+    /** Возвращает разметку элемента. */
     public abstract String toMarkdown();
 
-    public String toString(){
+    @Override
+    public String toString() {
         return toMarkdown();
     }
 
+    @Override
     public abstract boolean equals(Object o);
 
+    @Override
     public abstract int hashCode();
 }

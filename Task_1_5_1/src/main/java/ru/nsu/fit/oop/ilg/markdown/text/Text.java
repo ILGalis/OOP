@@ -1,71 +1,87 @@
 package ru.nsu.fit.oop.ilg.markdown.text;
 
 import java.util.Objects;
-
 import ru.nsu.fit.oop.ilg.markdown.core.Element;
 
-public class Text extends Element{
+/** Обычный текст и варианты его оформления. */
+public class Text extends Element {
     protected final String content;
 
-    public Text(String content){
+    /** Создаёт текстовый элемент. */
+    public Text(String content) {
         this.content = content;
     }
 
-    public String toMarkdown(){
+    @Override
+    public String toMarkdown() {
         return content;
     }
 
-    public boolean equals(Object o){
-        if(this == o){
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if(o == null || getClass() != o.getClass()){
+        if (o == null || getClass() != o.getClass()) {
             return false;
         }
         Text text = (Text) o;
         return Objects.equals(content, text.content);
     }
 
-    public int hashCode(){
+    @Override
+    public int hashCode() {
         return Objects.hash(content);
     }
 
-    public static class Bold extends Text{
-        public Bold(String content){
+    /** Полужирный текст. */
+    public static class Bold extends Text {
+        /** Создаёт текстовый элемент. */
+        public Bold(String content) {
             super(content);
         }
 
-        public String toMarkdown(){
+        @Override
+        public String toMarkdown() {
             return "**" + content + "**";
         }
     }
 
-    public static class Italic extends Text{
-        public Italic(String content){
+    /** Курсив. */
+    public static class Italic extends Text {
+        /** Создаёт текстовый элемент. */
+        public Italic(String content) {
             super(content);
         }
 
-        public String toMarkdown(){
+        @Override
+        public String toMarkdown() {
             return "*" + content + "*";
         }
     }
 
-    public static class Strikethrough extends Text{
-        public Strikethrough(String content){
+    /** Зачёркнутый текст. */
+    public static class Strikethrough extends Text {
+        /** Создаёт текстовый элемент. */
+        public Strikethrough(String content) {
             super(content);
         }
 
-        public String toMarkdown(){
+        @Override
+        public String toMarkdown() {
             return "~~" + content + "~~";
         }
     }
 
-    public static class Code extends Text{
-        public Code(String content){
+    /** Фрагмент кода внутри строки. */
+    public static class Code extends Text {
+        /** Создаёт текстовый элемент. */
+        public Code(String content) {
             super(content);
         }
 
-        public String toMarkdown(){
+        @Override
+        public String toMarkdown() {
             return "`" + content + "`";
         }
     }

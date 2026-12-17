@@ -1,7 +1,5 @@
 package ru.nsu.fit.oop.ilg.markdown.app;
 
-import java.util.Arrays;
-
 import ru.nsu.fit.oop.ilg.markdown.block.CodeBlock;
 import ru.nsu.fit.oop.ilg.markdown.block.Heading;
 import ru.nsu.fit.oop.ilg.markdown.block.Image;
@@ -12,17 +10,24 @@ import ru.nsu.fit.oop.ilg.markdown.list.MarkdownList;
 import ru.nsu.fit.oop.ilg.markdown.table.Table;
 import ru.nsu.fit.oop.ilg.markdown.text.Text;
 
+/** Демонстрация генерации Markdown. */
 public class Application {
 
+    /** Выводит примеры разметки. */
     public void run() {
         // 1. Заголовок
         System.out.println(new Heading(1, new Text("Генератор Markdown")));
         System.out.println();
 
         // 2. Форматирование текста
-        System.out.println("Это " + new Text.Bold("жирный") + ", "
-                + new Text.Italic("курсив") + " и "
-                + new Text.Strikethrough("зачеркнутый") + " текст.");
+        System.out.println(
+                "Это "
+                        + new Text.Bold("жирный")
+                        + ", "
+                        + new Text.Italic("курсив")
+                        + " и "
+                        + new Text.Strikethrough("зачеркнутый")
+                        + " текст.");
         System.out.println("А это " + new Text.Code("System.out.println()") + " код.");
         System.out.println();
 
@@ -49,15 +54,20 @@ public class Application {
         System.out.println();
 
         // 7. Блок кода
-        System.out.println(new CodeBlock("java", "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello\");\n    }\n}"));
+        System.out.println(
+                new CodeBlock(
+                        "java",
+                        "public class Main {\n    public static void main(String[] args) {\n"
+                                + "        System.out.println(\"Hello\");\n    }\n}"));
         System.out.println();
 
         // 8. Таблица из задания
         System.out.println("Таблица из задания:");
-        Table.Builder tableBuilder = new Table.Builder()
-                .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
-                .withRowLimit(8)
-                .addRow("Index", "Random");
+        Table.Builder tableBuilder =
+                new Table.Builder()
+                        .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
+                        .withRowLimit(8)
+                        .addRow("Index", "Random");
 
         for (int i = 1; i <= 5; i++) {
             final var value = (int) (Math.random() * 10);
